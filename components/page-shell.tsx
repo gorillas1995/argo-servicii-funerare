@@ -103,7 +103,9 @@ export function PageShell({ page, children, lead }: PageShellProps) {
                     <span className="argo-gold-line" aria-hidden="true" />
                     {page.eyebrow}
                   </div>
-                  <h1>{page.h1}</h1>
+                  <h1 id="continut" tabIndex={-1}>
+                    {page.h1}
+                  </h1>
                   <p className="argo-intro">{page.intro}</p>
                   {/* Lead pages (Prețuri) skip the dual CTAs — the mobile dock covers contact */}
                   {!hasLead && <ContactActions />}

@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next'
+import { blogPosts } from '@/lib/blog'
 import { allSlugs } from '@/lib/pages'
 import { siteUrl } from '@/lib/site'
 
-/** Sitemap kept in sync with lib/pages slugs. */
+/** Sitemap kept in sync with real routes: home, lib/pages slugs, blog index, and articles. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl, priority: 1, changeFrequency: 'weekly' },
@@ -10,6 +11,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/${slug}`,
       priority: 0.8 as const,
       changeFrequency: 'monthly' as const,
+    })),
+    {
+      url: `${siteUrl}/blog`,
+      priority: 0.7,
+      changeFrequency: 'weekly',
+      lastModified: '2026-11-25',
+    },
+    ...blogPosts.map((post) => ({
+      url: `${siteUrl}/blog/${post.slug}`,
+      priority: 0.6 as const,
+      changeFrequency: 'monthly' as const,
+      lastModified: post.dateModified,
     })),
   ]
 }

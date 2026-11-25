@@ -38,7 +38,7 @@ export function Hero() {
   });
 
   return (
-    <section className="argo-hh" aria-labelledby="argo-home-heading">
+    <section className="argo-hh" aria-labelledby="continut">
       <style>{HERO_STYLES}</style>
 
       <HeroParallax strength={10}>
@@ -81,7 +81,7 @@ export function Hero() {
             <span aria-hidden="true" />
             Agenția Funerară Argo
           </p>
-          <h1 id="argo-home-heading">
+          <h1 id="continut" tabIndex={-1}>
             Servicii funerare,<span>cu grijă și respect.</span>
           </h1>
           <p className="argo-hh-description">

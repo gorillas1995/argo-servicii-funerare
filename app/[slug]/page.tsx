@@ -7,6 +7,7 @@ import { LocationNapBlock } from '@/components/location-nap'
 import { PageShell } from '@/components/page-shell'
 import { PricesShowcase } from '@/components/prices-showcase'
 import { getLocationBySlug } from '@/lib/locations'
+import { blogPosts } from '@/lib/blog'
 import { allSlugs, getPage } from '@/lib/pages'
 import { areas, siteName, siteUrl } from '@/lib/site'
 
@@ -37,11 +38,13 @@ export async function generateMetadata({
       siteName,
       locale: 'ro_RO',
       type: 'website',
+      images: [{ url: '/hero-funer.png', alt: 'Crini albi — Agenția Funerară Argo' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: page.metaTitle,
       description: page.description,
+      images: ['/hero-funer.png'],
     },
   }
 }
@@ -67,9 +70,31 @@ export default async function DetailPage({ params }: { params: Promise<{ slug: s
         lead={isPrices ? <PricesShowcase /> : undefined}
       >
         {isContact && <ContactAreasBlock />}
+        {slug === 'informatii-servicii-funerare' && <PublishedArticles />}
       </PageShell>
       {location && <LocationNapBlock location={location} />}
     </main>
+  )
+}
+
+/** Links from the existing family guide to the two published articles. */
+function PublishedArticles() {
+  return (
+    <div className="mt-14">
+      <h2 className="text-heading">Articole publicate</h2>
+      <ul className="mt-6 grid gap-3" role="list">
+        {blogPosts.map((post) => (
+          <li key={post.slug}>
+            <Link
+              href={`/blog/${post.slug}`}
+              className="block rounded-lg border border-border bg-surface p-5 text-base font-semibold text-ink hover:border-primary hover:underline"
+            >
+              {post.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

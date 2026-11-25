@@ -1,6 +1,10 @@
 /** Shared site constants, navigation, and coverage areas for Agenția Funerară Argo. */
 
-export const siteUrl = 'https://pompe-funebrebucuresti.ro'
+/**
+ * Canonical origin. The apex host 308-redirects to www, so every canonical,
+ * sitemap URL, and schema node uses www.
+ */
+export const siteUrl = 'https://www.pompe-funebrebucuresti.ro'
 export const siteName = 'Agenția Funerară Argo'
 export const phone = '0785.165.165'
 export const phoneHref = 'tel:+40785165165'
@@ -24,7 +28,7 @@ export const mainLinks = [
   { label: 'Servicii', slug: 'servicii-funerare-bucuresti' },
   { label: 'Produse', slug: 'pompe-funebre-bucuresti' },
   { label: 'Repatriere', slug: 'repatriere-decedati-romania' },
-  { label: 'Blog', slug: 'informatii-servicii-funerare' },
+  { label: 'Blog', slug: 'blog' },
   { label: 'Contact', slug: 'firma-pompe-funebre' },
 ] as const
 

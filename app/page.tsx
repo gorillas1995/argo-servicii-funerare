@@ -44,6 +44,14 @@ export const metadata: Metadata = {
     siteName,
     locale: 'ro_RO',
     type: 'website',
+    images: [{ url: '/hero-funer.png', alt: 'Crini albi — Agenția Funerară Argo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Preturi Servicii Funerare | Pompe Funebre Bucuresti | 0785.165.165 Non Stop',
+    description:
+      'Pachete funerare complete cu talonul de pensie. Dispecerat non-stop București și Ilfov — 0785.165.165.',
+    images: ['/hero-funer.png'],
   },
 }
 

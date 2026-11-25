@@ -1,10 +1,23 @@
+import type { BlogPost } from '@/lib/blog'
 import {
   getLocationPageUrl,
   locationPhoneIntl,
   type LocationNap,
 } from '@/lib/locations'
 import type { PageContent } from '@/lib/pages'
-import { phone, siteName, siteUrl } from '@/lib/site'
+import { heroImages, phone, siteName, siteUrl } from '@/lib/site'
+
+/** Next.js JSON-LD guidance: escape "<" so the payload cannot break out of the script. */
+function JsonLd({ data }: { data: unknown }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+      }}
+    />
+  )
+}
 
 /** Shared non-stop opening hours for every Argo location schema. */
 const nonStopHours = {
@@ -33,9 +46,23 @@ export function OrganizationJsonLd() {
     description: `${siteName} oferă servicii funerare complete în București și Ilfov. Dispecerat non-stop la ${phone}.`,
   }
 
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
-  )
+  return <JsonLd data={data} />
+}
+
+/** Site-wide WebSite node, linked to the organization. No search action: the site has no search box. */
+export function WebSiteJsonLd() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: siteName,
+    url: siteUrl,
+    inLanguage: 'ro-RO',
+    description: `${siteName} oferă servicii funerare complete în București și Ilfov. Dispecerat non-stop la ${phone}.`,
+    publisher: { '@id': `${siteUrl}/#organization` },
+  }
+
+  return <JsonLd data={data} />
 }
 
 /** @deprecated Prefer OrganizationJsonLd — kept as alias for any lingering imports. */
@@ -72,9 +99,7 @@ export function LocationJsonLd({ location }: { location: LocationNap }) {
     },
   }
 
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
-  )
+  return <JsonLd data={data} />
 }
 
 /** BreadcrumbList + optional FAQPage for an inner page. */
@@ -131,7 +156,59 @@ export function PageJsonLd({ page }: { page: PageContent }) {
     '@graph': graphs,
   }
 
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
-  )
+  return <JsonLd data={data} />
+}
+
+/** BlogPosting + breadcrumb + FAQ, matching the visible article. */
+export function BlogPostingJsonLd({ post }: { post: BlogPost }) {
+  const url = `${siteUrl}/blog/${post.slug}`
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        datePublished: post.datePublished,
+        dateModified: post.dateModified,
+        inLanguage: 'ro-RO',
+        mainEntityOfPage: url,
+        image: `${siteUrl}${heroImages.desktop.src}`,
+        author: {
+          '@type': 'Organization',
+          name: siteName,
+          url: siteUrl,
+        },
+        publisher: {
+          '@type': 'Organization',
+          '@id': `${siteUrl}/#organization`,
+          name: siteName,
+          url: siteUrl,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${siteUrl}/logo.png`,
+          },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Acasă', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: post.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
+    ],
+  }
+
+  return <JsonLd data={data} />
 }
