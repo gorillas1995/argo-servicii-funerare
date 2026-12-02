@@ -5,7 +5,7 @@ import { siteName, siteUrl } from '@/lib/site'
 
 const title = 'Informații utile despre serviciile funerare'
 const description =
-  'Articole despre serviciile funerare din București și despre documentele necesare după un deces. Ghiduri scrise de Agenția Funerară Argo.'
+  'Articole despre serviciile funerare din București, documentele după un deces și ajutorul de deces. Ghiduri scrise de Agenția Funerară Argo.'
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | ${siteName}` },
@@ -47,7 +47,7 @@ export default function BlogIndexPage() {
             {title}
           </h1>
           <p className="measure mt-5 text-body">
-            Texte scurte despre organizarea unui serviciu funerar în București și despre actele cerute după un deces. Pentru o situație urgentă, sunați la 0785.165.165.
+            Texte despre organizarea unui serviciu funerar în București, actele de după un deces și ajutorul de deces (ajutorul de înmormântare). Pentru o situație urgentă, sunați la 0785.165.165.
           </p>
         </header>
 

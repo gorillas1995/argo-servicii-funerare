@@ -3,6 +3,12 @@ import { blogPosts } from '@/lib/blog'
 import { allSlugs } from '@/lib/pages'
 import { siteUrl } from '@/lib/site'
 
+/** Newest article edit, so the blog index stays fresh when a post changes. */
+const blogUpdated = blogPosts.reduce(
+  (latest, post) => (post.dateModified > latest ? post.dateModified : latest),
+  blogPosts[0].dateModified,
+)
+
 /** Sitemap kept in sync with real routes: home, lib/pages slugs, blog index, and articles. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -16,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteUrl}/blog`,
       priority: 0.7,
       changeFrequency: 'weekly',
-      lastModified: '2026-11-25',
+      lastModified: blogUpdated,
     },
     ...blogPosts.map((post) => ({
       url: `${siteUrl}/blog/${post.slug}`,

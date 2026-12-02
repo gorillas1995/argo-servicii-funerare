@@ -4,7 +4,7 @@ import { BlogArticle } from '@/components/blog-article'
 import { blogPosts, getBlogPost } from '@/lib/blog'
 import { siteName, siteUrl } from '@/lib/site'
 
-/** Only the two published articles are indexable under /blog. */
+/** Published articles are the only indexable routes under /blog. */
 export const dynamicParams = false
 
 export function generateStaticParams() {

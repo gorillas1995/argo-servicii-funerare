@@ -1,4 +1,8 @@
-/** Published Romanian articles. Copy uses only facts already on the site. */
+/**
+ * Published Romanian articles.
+ * Death-benefit amounts follow Law 44/2026 from 30 March 2026 and Law 10/2025
+ * for deaths earlier that year. The sum due is the one in force on the date of death.
+ */
 
 export type BlogSection = {
   heading: string
@@ -24,6 +28,8 @@ export type BlogPost = {
   dateModified: string
   /** Search query the article is written to answer. */
   query: string
+  /** Short label in the related-pages list on the other articles. */
+  navLabel: string
   sections: BlogSection[]
   faqs: BlogFaq[]
 }
@@ -42,8 +48,9 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Ordinea în care se organizează un serviciu funerar în București, de la primul apel până la ceremonie, și ce preia Agenția Funerară Argo.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
+    dateModified: '2026-12-03',
     query: 'servicii funerare bucuresti',
+    navLabel: 'Ce includ serviciile',
     sections: [
       {
         heading: 'Ce înseamnă un serviciu funerar complet în București',
@@ -69,7 +76,7 @@ export const blogPosts: BlogPost[] = [
           ordered: false,
           items: [
             'Actele de stare civilă: certificatul de deces, adeverința de înhumare sau de incinerare și avizele sanitare de la DSP, când sunt necesare.',
-            'Dosarul pentru ajutorul de înmormântare la Casa Națională de Pensii Publice, pe baza certificatului de deces și, când este cazul, a talonului de pensie.',
+            'Dosarul pentru [ajutorul de deces](/blog/ajutor-de-deces-inmormantare) la casa teritorială de pensii. Actele sunt în [lista pentru dosar](/blog/acte-dosar-ajutor-de-deces).',
             'Documentația pentru incinerare și pentru locul de veci, la crematoriu sau la administrația cimitirului.',
           ],
         },
@@ -92,7 +99,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Produse, pachete și ce influențează costul',
         paragraphs: [
           'Pe lângă organizare, o agenție pune la dispoziție produsele folosite la ceremonie: sicrie, coroane și jerbe, batiste, prosoape, lumânări, cruci, urne, colivă și pachete pentru pomană. Gama este pe pagina de [produse funerare](/pompe-funebre-bucuresti). Pachetele Argo includ deja elementele esențiale; restul se adaugă doar dacă le doriți.',
-          'Costul depinde de tipul sicriului, de distanța de transport, de depunerea la capelă, de coroane și de alegerea între înhumare și incinerare. Pe pagina de [prețuri](/preturi-servicii-funerare-bucuresti) vedeți pachetele și puteți configura unul după situație. Nu publicăm aici sume, ca să nu dublăm lista care se actualizează acolo. La telefon, 0785.165.165, primiți o estimare înainte de confirmare. Pachetele pot fi discutate și în raport cu ajutorul de deces aferent talonului de pensie; diferența și actele vi le explicăm concret, pentru cazul dumneavoastră.',
+          'Costul depinde de tipul sicriului, de distanța de transport, de depunerea la capelă, de coroane și de alegerea între înhumare și incinerare. Pe pagina de [prețuri](/preturi-servicii-funerare-bucuresti) vedeți pachetele și puteți configura unul după situație. La telefon, 0785.165.165, primiți o estimare înainte de confirmare. Pachetele pot fi discutate și în raport cu [ajutorul de deces](/blog/ajutor-de-deces-inmormantare); diferența și [actele din dosar](/blog/acte-dosar-ajutor-de-deces) vi le explicăm concret, pentru cazul dumneavoastră.',
         ],
       },
       {
@@ -148,8 +155,9 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       'Diferența dintre certificatul constatator și certificatul de deces, unde se declară decesul în București și ce acte pregătim împreună cu familia.',
     datePublished: '2026-11-25',
-    dateModified: '2026-11-25',
+    dateModified: '2026-12-03',
     query: 'documente necesare deces bucuresti',
+    navLabel: 'Documente necesare',
     sections: [
       {
         heading: 'Două documente care nu trebuie confundate',
@@ -205,8 +213,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Ajutorul de deces',
         paragraphs: [
-          'Ajutorul de înmormântare se solicită la Casa Națională de Pensii Publice. În dosar intră, de regulă, certificatul de deces și, când persoana decedată era pensionară, talonul de pensie, împreună cu actul de identitate al solicitantului. Pachetele Argo pot fi discutate în raport cu acest ajutor. Nu promitem o sumă fixă în acest articol: valoarea și încadrarea vi le explicăm la telefon, pe cazul concret, apoi le regăsiți și la [prețuri](/preturi-servicii-funerare-bucuresti).',
-          'Pregătirea dosarului nu înlocuiește depunerea la casa de pensii competentă. Vă spunem ce semnătură este a familiei și ce putem completa noi, ca să nu se întoarcă dosarul pentru o pagină lipsă.',
+          'Ajutorul de înmormântare se solicită la casa teritorială de pensii. Ce este, cine îl poate cere și ce cuantum este în vigoare sunt în articolul despre [ajutorul de deces](/blog/ajutor-de-deces-inmormantare). Actele dosarului, separate de documentele de stare civilă, sunt în [lista pentru casa de pensii](/blog/acte-dosar-ajutor-de-deces). Pachetele Argo se pot discuta în raport cu acest ajutor; diferența o stabilim pe cazul concret, iar pachetele sunt la [prețuri](/preturi-servicii-funerare-bucuresti).',
+          'Pregătim dosarul odată cu depunerea la casa de pensii competentă. Vă spunem ce semnătură este a familiei și ce putem completa noi, ca dosarul să fie complet de la prima predare.',
         ],
       },
       {
@@ -219,7 +227,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Cum vă însoțim la dosar',
         paragraphs: [
-          'Puteți strânge actele singuri, folosind lista de mai sus, sau ne puteți suna ca să o parcurgem împreună. La 0785.165.165, non-stop, cerem doar sectorul, locul decesului și ce document aveți deja în mână. Restul îl ordonăm: constatator, stare civilă, adeverință, apoi ajutorul de deces și cimitirul sau crematoriul.',
+          'Puteți strânge actele singuri, folosind lista de mai sus, sau ne puteți suna ca să o parcurgem împreună. La 0785.165.165, non-stop, cerem doar sectorul, locul decesului și ce document aveți deja în mână. Restul îl ordonăm: constatator, stare civilă, adeverință, apoi [ajutorul de deces](/blog/ajutor-de-deces-inmormantare) și cimitirul sau crematoriul.',
           'Agenția Funerară Argo, înființată în 1992, este autorizată DSP. Adresa de pe pagina principală este Strada Ivo Andric, nr. 6, Sector 3, București. Pentru o programare sau pentru a trimite o fotografie a unui act pe WhatsApp, același număr este pe pagina de [contact](/firma-pompe-funebre). Despre firmă, pe scurt, scrie pagina [Despre noi](/agentia-funerara-argo).',
         ],
       },
@@ -238,7 +246,221 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Ne ajutați cu dosarul pentru ajutorul de deces?',
         answer:
-          'Da. Pregătim dosarul pentru ajutorul de înmormântare la Casa Națională de Pensii Publice, pe baza certificatului de deces și, când este cazul, a talonului de pensie. Actele vi le explicăm la 0785.165.165.',
+          'Da. Pregătim dosarul pentru ajutorul de înmormântare la casa teritorială de pensii. Actele și cuantumul vi le explicăm la 0785.165.165.',
+      },
+    ],
+  },
+  {
+    slug: 'ajutor-de-deces-inmormantare',
+    title: 'Ajutorul de deces (înmormântare): ce este și cum se obține',
+    metaTitle: 'Ajutor de deces: ce este și cum se obține | Argo',
+    description:
+      'Ajutorul de deces, numit și ajutor de înmormântare: cine îl primește, sumele din 2026 și cum se cere la casa de pensii. Agenția Funerară Argo, 0785.165.165.',
+    excerpt:
+      'Ce este ajutorul de deces, cine poate să-l ceară, ce sume sunt în vigoare din 30 martie 2026 și unde se depune cererea.',
+    datePublished: '2026-12-03',
+    dateModified: '2026-12-03',
+    query: 'ajutor de deces inmormantare',
+    navLabel: 'Ajutorul de deces',
+    sections: [
+      {
+        heading: 'Ce este ajutorul de deces',
+        paragraphs: [
+          'Ajutorul de deces este o prestație de asigurări sociale, plătită din bugetul asigurărilor sociale de stat. În familie i se spune adesea ajutor de înmormântare. Legea nr. 360/2023 îl acordă o singură dată, unei singure persoane, pentru cheltuielile făcute cu ocazia decesului. Cererea se depune la casa teritorială de pensii, la ghișeu sau online.',
+          'Dosarul pornește de la certificatul de deces și de la înscrisurile care arată cine a suportat cheltuielile. Când persoana decedată era asigurată sau pensionară, Legea nr. 360/2023 acordă ajutorul fără să ceară un stagiu minim de cotizare. Înainte de acest dosar, decesul se înregistrează la Starea Civilă. Pașii sunt în articolul despre [documentele necesare după un deces în București](/blog/documente-necesare-deces-bucuresti).',
+        ],
+      },
+      {
+        heading: 'Cât este ajutorul de deces în 2026',
+        paragraphs: [
+          'Legea bugetului stabilește cuantumul în fiecare an. Din 30 martie 2026, Legea nr. 44/2026 fixează 9.192 lei când a decedat asiguratul sau pensionarul și 4.596 lei când a decedat un membru de familie care nu era asigurat sau pensionar. Suma pentru membrul de familie este jumătate din cea dintâi.',
+          'Data care contează este data decesului. Pentru un deces între 1 ianuarie și 29 martie 2026, cuantumurile rămân cele din Legea nr. 10/2025: 8.620 lei, respectiv 4.310 lei. Casa de pensii plătește nivelul în vigoare la data decesului, chiar dacă dosarul se depune mai târziu. La telefon punem suma lângă pachetul pe care îl discutați, iar pachetele sunt pe pagina de [prețuri](/preturi-servicii-funerare-bucuresti).',
+        ],
+      },
+      {
+        heading: 'În ce situații se acordă',
+        paragraphs: [
+          'Ajutorul se acordă la decesul asiguratului sau al pensionarului din sistemul public de pensii. Se acordă și dacă persoana decedată a avut calitatea de asigurat în ultimele 6 luni dinaintea decesului, indiferent de stagiul realizat în acele luni. Intră și persoana aflată în concediu pentru creșterea copilului până la 2 ani, iar pentru copilul cu handicap până la 3 ani sau până la 7 ani, dacă înainte de concediu era asigurată obligatoriu.',
+          'A doua situație este decesul unui membru de familie care, la acea dată, nu era asigurat și nici pensionar. Membru de familie, în sensul legii, poate fi soțul sau soția; copilul propriu, adoptat, în plasament sau încredințat, până la 18 ani sau până la 26 de ani dacă își continuă studiile, ori indiferent de vârstă dacă și-a pierdut capacitatea de muncă înainte de aceste vârste; precum și părinții și bunicii oricăruia dintre soți. Pentru copilul de peste 18 ani inapt de muncă se adaugă un act medical de la medicul expert al asigurărilor sociale. Pentru tânărul între 18 și 26 de ani se adaugă adeverința de studii.',
+        ],
+      },
+      {
+        heading: 'Cine poate solicita ajutorul de înmormântare',
+        paragraphs: [
+          'La decesul asiguratului, al pensionarului sau al persoanei din concediul pentru creșterea copilului, ajutorul se plătește unei singure persoane care dovedește că a suportat cheltuielile. Poate fi soțul supraviețuitor, copilul, părintele sau oricare altă persoană, fizică ori juridică. Dovada se face cu înscrisurile admise de lege: factură, contract, chitanță sau declarație, după cum cere dosarul.',
+          'La decesul unui membru de familie neasigurat, cererea o face ruda care este asigurată, pensionară sau aflată în concediul pentru creșterea copilului. În cerere se arată că membrul de familie decedat nu era asigurat sau pensionar. Lista pe situații este în articolul despre [actele pentru dosarul de ajutor de deces](/blog/acte-dosar-ajutor-de-deces).',
+        ],
+      },
+      {
+        heading: 'Unde se depune cererea',
+        paragraphs: [
+          'Cererea, împreună cu actele, se depune la casa teritorială de pensii competentă sau online, cu documentele în format digital. O poate duce și un mandatar, cu procură specială.',
+          'Competența ține de domiciliu. Dacă a decedat asiguratul sau pensionarul, dosarul este la casa de pensii din raza domiciliului persoanei decedate. Dacă se cere ajutorul pentru un membru de familie neasigurat, dosarul este la casa de pensii din raza domiciliului asiguratului sau pensionarului care îl solicită. În București, casa competentă pentru un domiciliu în Capitală este Casa de Pensii a Municipiului București. În Ilfov, pentru un domiciliu în județ, este Casa Județeană de Pensii Ilfov.',
+          'Pentru un deces în străinătate, certificatul emis acolo se înscrie în registrele române de stare civilă, iar ajutorul îl plătește casa la care persoana decedată era în evidență. Actele de aducere în țară sunt pe pagina de [repatriere](/repatriere-decedati-romania).',
+        ],
+      },
+      {
+        heading: 'În cât timp se plătește și până când se poate cere',
+        paragraphs: [
+          'Casa de pensii achită ajutorul în 3 zile lucrătoare de la solicitare. Cererea poate fi făcută în termenul de prescripție de 3 ani, socotit de la data emiterii certificatului de deces.',
+          'Cuantumul rămâne cel de la data decesului. Un dosar depus la câteva luni după înmormântare primește suma în vigoare în ziua decesului, inclusiv atunci când legea bugetului a mărit ajutorul între timp. Plata se face la ghișeu, prin virament bancar sau prin mandat poștal. După plată, casa înscrie pe versoul certificatului de deces original mențiunea ACHITAT sau, la virament și la mandat poștal, PLĂTIT, cu data, semnătura și ștampila. Păstrați originalul până la această înscriere: un certificat marcat arată că ajutorul a fost deja încasat.',
+        ],
+      },
+      {
+        heading: 'Pensia neîncasată se cere separat',
+        paragraphs: [
+          'Pensia pe luna decesului și drepturile restante neîncasate de pensionar se cer cu o cerere proprie, distinctă de ajutorul de deces. Le poate primi soțul supraviețuitor, copilul sau părintele. În lipsa lor, le primesc moștenitorii, pe certificatul de moștenitor, dacă drepturile sunt cuprinse în masa succesorală. Termenul este tot de 3 ani, socotit de la data decesului. Cele două dosare se pot depune în aceeași perioadă, cu acte diferite.',
+        ],
+      },
+      {
+        heading: 'Cum se leagă de serviciul funerar',
+        paragraphs: [
+          'Ajutorul este o sumă fixă, destinată cheltuielilor cu decesul. Serviciul funerar se alege separat: constatare, acte, transport, capelă, înhumare sau incinerare. Ordinea este în articolul despre [serviciile funerare în București](/blog/servicii-funerare-bucuresti) și pe pagina de [servicii](/servicii-funerare-bucuresti).',
+          'La Agenția Funerară Argo punem cuantumul lângă pachetul discutat și vă spunem diferența înainte de confirmare. Putem pregăti dosarul pentru casa de pensii, inclusiv atunci când familia ne mandatează să îl depunem. La telefon stabilim ce semnați dumneavoastră și ce act emitem noi. Dispeceratul răspunde non-stop la 0785.165.165, în toate sectoarele și în Ilfov. Adresa de pe pagina principală este Strada Ivo Andric, nr. 6, Sector 3. Aceleași date sunt pe pagina de [contact](/firma-pompe-funebre).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Ce este ajutorul de deces?',
+        answer:
+          'Este o prestație din sistemul public de pensii, numită și ajutor de înmormântare. Se plătește o singură dată persoanei care dovedește că a suportat cheltuielile decesului, pe baza certificatului de deces.',
+      },
+      {
+        question: 'Cât este ajutorul de deces în 2026?',
+        answer:
+          'Pentru un deces din 30 martie 2026 încoace, Legea nr. 44/2026 stabilește 9.192 lei dacă a decedat asiguratul sau pensionarul și 4.596 lei dacă a decedat un membru de familie neasigurat. Pentru un deces între 1 ianuarie și 29 martie 2026, sumele sunt 8.620 lei și 4.310 lei. Se plătește cuantumul de la data decesului.',
+      },
+      {
+        question: 'Cine poate solicita ajutorul de înmormântare?',
+        answer:
+          'O singură persoană care a suportat cheltuielile: soțul supraviețuitor, copilul, părintele sau o altă persoană, inclusiv o firmă. Pentru un membru de familie neasigurat, cererea o face ruda asigurată sau pensionară.',
+      },
+      {
+        question: 'Unde se depune cererea în București?',
+        answer:
+          'La Casa de Pensii a Municipiului București, când domiciliul care dă competența este în București, la ghișeu sau online. Pentru un domiciliu în Ilfov, dosarul este la Casa Județeană de Pensii Ilfov.',
+      },
+      {
+        question: 'În cât timp se plătește ajutorul de deces?',
+        answer:
+          'În 3 zile lucrătoare de la solicitarea completă. Cererea se poate face în 3 ani de la emiterea certificatului de deces.',
+      },
+      {
+        question: 'Ajutorul acoperă serviciul funerar?',
+        answer:
+          'Ajutorul este o sumă fixă. O comparăm cu pachetul ales și vă spunem diferența înainte de confirmare, la 0785.165.165.',
+      },
+    ],
+  },
+  {
+    slug: 'acte-dosar-ajutor-de-deces',
+    title: 'Acte pentru dosarul de ajutor de deces: ce cere casa de pensii',
+    metaTitle: 'Acte pentru ajutorul de deces: dosarul la pensii | Argo',
+    description:
+      'Actele pentru ajutorul de deces: cerere, certificat, dovada cheltuielilor și dosarul firmei. Unde se depune în București. Argo, 0785.165.165.',
+    excerpt:
+      'Lista de acte pentru ajutorul de deces, ce se adaugă când a decedat un membru de familie și cum se depune dosarul la casa de pensii.',
+    datePublished: '2026-12-03',
+    dateModified: '2026-12-03',
+    query: 'acte ajutor de deces',
+    navLabel: 'Actele pentru dosar',
+    sections: [
+      {
+        heading: 'Dosarul de la pensii începe cu certificatul de deces',
+        paragraphs: [
+          'Casa de pensii deschide ajutorul de deces pe certificatul de deces, actul de stare civilă eliberat după declararea decesului. Certificatul medical constatator rămâne la pasul anterior, la medic și la Starea Civilă. Cum se obțin constatatorul, certificatul și adeverința de înhumare sau de incinerare este explicat la [documentele necesare după un deces în București](/blog/documente-necesare-deces-bucuresti).',
+          'Cine primește ajutorul de deces, ce sume sunt în 2026 și în ce termen se plătește sunt în articolul despre [ajutorul de deces (înmormântare)](/blog/ajutor-de-deces-inmormantare). Aici rămân actele, ca să puteți verifica dosarul înainte de ghișeu.',
+        ],
+      },
+      {
+        heading: 'Acte pentru ajutorul de deces, când cere o persoană',
+        paragraphs: [
+          'Când cererea o face o persoană, casa de pensii pornește de la aceeași bază, fie că a decedat asiguratul sau pensionarul, fie un membru de familie neasigurat. Formularul este anexa nr. 11 la normele de aplicare. La ghișeu se prezintă originalele. Pentru depunerea online se încarcă copii digitale lizibile.',
+        ],
+        list: {
+          ordered: true,
+          items: [
+            'Cerere pentru acordarea ajutorului de deces.',
+            'Certificatul de deces, în original și copie.',
+            'Actul de identitate al solicitantului, în original și copie.',
+            'Dovada că solicitantul a suportat cheltuielile decesului, în original: factură, contract, chitanță sau declarație, după situație.',
+          ],
+        },
+      },
+      {
+        heading: 'Acte care se adaugă doar în unele dosare',
+        paragraphs: [
+          'Restul filei depinde de motivul pentru care cereți ajutorul. Le punem în dosar doar când situația le cere.',
+          'Pentru un pensionar, ultimul cupon de pensie sau decizia de pensie ajută la identificarea dosarului de pensie. Îl atașăm când îl aveți la îndemână, alături de cerere, certificat, actul solicitantului și dovada cheltuielilor.',
+        ],
+        list: {
+          ordered: false,
+          items: [
+            'Actele de stare civilă ale solicitantului, dacă dreptul se sprijină pe calitatea de soț, soție sau rudă.',
+            'Declarație pe propria răspundere că membrul de familie nu era asigurat sau pensionar la data decesului, când ajutorul se cere pentru o rudă neasigurată.',
+            'Adeverință de studii, dacă ruda decedată avea între 18 și 26 de ani și urma o formă de învățământ.',
+            'Act medical emis sau vizat de medicul expert al asigurărilor sociale, pentru copilul de peste 18 ani inapt de muncă, cu boala și data la care a apărut.',
+            'Dovada calității de asigurat în sistemul public de pensii, când casa nu o are deja în evidență.',
+            'Procură specială, dacă dosarul îl depune un mandatar.',
+            'Extras de cont, dacă plata se cere în cont bancar.',
+          ],
+        },
+      },
+      {
+        heading: 'Când dosarul îl depune o firmă de pompe funebre',
+        paragraphs: [
+          'Legea permite ca ajutorul de deces să fie cerut și de o persoană juridică, dacă aceasta a suportat cheltuielile sau dacă familia o mandatează să depună actele și să încaseze suma. Plata către firmă se face prin virament bancar.',
+          'Pentru decesul asiguratului, al pensionarului sau al persoanei din concediul pentru creșterea copilului, formularul este anexa nr. 12-a. În dosar intră cererea, certificatul de deces în original și copie, actul de identitate al reprezentantului, extrasul de cont și, după caz, împuternicirea, contractul de prestări servicii, procura specială și dovada cheltuielilor.',
+          'Pentru decesul unui membru de familie neasigurat, formularul este anexa nr. 12-b. Pe lângă cerere, certificat, actul reprezentantului și extrasul de cont, se adaugă procura prin care familia mandatează firma, dovada că asiguratul sau pensionarul a suportat cheltuielile, declarația că ruda nu era asigurată sau pensionară și actele de stare civilă din care rezultă rudenia.',
+          'La Argo stabilim dinainte care variantă vi se potrivește. Dacă familia depune singură dosarul, emitem factura și contractul care dovedesc cheltuiala. Dacă ne mandatați, vă spunem ce semnați dumneavoastră și ce ducem noi la casă. Organizarea ceremoniei rămâne pe pagina de [servicii funerare](/servicii-funerare-bucuresti).',
+        ],
+      },
+      {
+        heading: 'Unde se depune dosarul în București și în Ilfov',
+        paragraphs: [
+          'Dosarul asiguratului sau pensionarului decedat se depune la casa teritorială din raza domiciliului său. Dosarul pentru un membru de familie neasigurat se depune la casa din raza domiciliului asiguratului sau pensionarului care cere ajutorul. Un domiciliu în București duce la Casa de Pensii a Municipiului București. Un domiciliu în Ilfov duce la Casa Județeană de Pensii Ilfov. Sectorul în care s-a produs decesul stabilește Starea Civilă la care se declară decesul. Casa de pensii se alege după domiciliul din regulile de mai sus.',
+          'Cererea se poate depune și online. Pentru ea, actele se scanează lizibil, inclusiv certificatul de deces și dovada cheltuielilor. Programul ghișeului se confirmă la casa competentă. Vi-l spunem când pregătim dosarul, ca la drum să aveți originalul, nu doar copia.',
+        ],
+      },
+      {
+        heading: 'Ce se scrie pe certificatul de deces după plată',
+        paragraphs: [
+          'După ce ajutorul este plătit la sediu, plătitorul scrie pe versoul certificatului de deces original mențiunea ACHITAT, data, semnătura și ștampila. Dacă plata pleacă prin virament bancar sau prin mandat poștal, mențiunea este PLĂTIT prin virament bancar sau mandat poștal. Un certificat marcat arată că dreptul a fost deja achitat. Păstrați originalul până la această înscriere și faceți copii pentru cimitir și pentru celelalte dosare.',
+        ],
+      },
+      {
+        heading: 'Cum ordonăm dosarul înainte de ghișeu',
+        paragraphs: [
+          'Parcurgem dosarul la telefon, la 0785.165.165. Ne spuneți dacă persoana decedată era pensionară, asigurată sau rudă neasigurată și dacă plata o vreți la ghișeu sau în cont. Restul îl așezăm în ordinea casei de pensii. Agenția Funerară Argo, din 1992, este autorizată DSP și lucrează în București și în Ilfov. Pentru o fotografie a unui act pe WhatsApp, același număr este pe pagina de [contact](/firma-pompe-funebre).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Ce acte sunt obligatorii pentru ajutorul de deces?',
+        answer:
+          'Cererea, certificatul de deces în original și copie, actul de identitate al solicitantului și dovada că a suportat cheltuielile. Restul se adaugă după situație: rudenie, membru de familie neasigurat, studii, cont bancar sau procură.',
+      },
+      {
+        question: 'Este necesar talonul de pensie?',
+        answer:
+          'Lista esențială a Casei Naționale de Pensii Publice cuprinde cererea, certificatul de deces, actul solicitantului și dovada cheltuielilor. Ultimul cupon de pensie ajută la identificarea dosarului unui pensionar și îl atașăm când familia îl are.',
+      },
+      {
+        question: 'Se poate depune dosarul de ajutor de deces online?',
+        answer:
+          'Da. Cererea se depune online sau la ghișeul casei teritoriale competente. Pentru varianta online, actele doveditoare se încarcă în format digital.',
+      },
+      {
+        question: 'Poate depune agenția funerară dosarul?',
+        answer:
+          'Da, ca persoană juridică, când a suportat cheltuielile sau când familia îi dă procură specială să depună actele și să încaseze ajutorul. Vă spunem ce semnați dumneavoastră, la 0785.165.165.',
+      },
+      {
+        question: 'Cât timp se poate cere ajutorul de deces?',
+        answer:
+          'Trei ani de la data emiterii certificatului de deces. Plata se face în 3 zile lucrătoare de la solicitare, la cuantumul în vigoare la data decesului.',
       },
     ],
   },

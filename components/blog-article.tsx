@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { BlogPostingJsonLd } from '@/components/json-ld'
-import { formatBlogDate, type BlogPost } from '@/lib/blog'
+import { blogPosts, formatBlogDate, type BlogPost } from '@/lib/blog'
 import { phone, phoneHref } from '@/lib/site'
 
 /** Same-site markdown links written in lib/blog.ts: [label](/path). */
@@ -36,15 +36,16 @@ type BlogArticleProps = {
 
 /** Long-form article. Text only — no decorative hero — so the heading stays the LCP. */
 export function BlogArticle({ post }: BlogArticleProps) {
+  /* Service pages plus every other article, so the cluster links in both directions. */
   const related = [
     { href: '/servicii-funerare-bucuresti', label: 'Servicii funerare' },
     { href: '/preturi-servicii-funerare-bucuresti', label: 'Prețuri' },
     { href: '/pompe-funebre-bucuresti', label: 'Produse' },
     { href: '/informatii-servicii-funerare', label: 'Ghidul familiei' },
     { href: '/firma-pompe-funebre', label: 'Contact' },
-    ...post.slug === 'servicii-funerare-bucuresti'
-      ? [{ href: '/blog/documente-necesare-deces-bucuresti', label: 'Documente necesare' }]
-      : [{ href: '/blog/servicii-funerare-bucuresti', label: 'Ce includ serviciile' }],
+    ...blogPosts
+      .filter((item) => item.slug !== post.slug)
+      .map((item) => ({ href: `/blog/${item.slug}`, label: item.navLabel })),
   ]
 
   return (
